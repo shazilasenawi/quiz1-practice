@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 1 practice</title>
+<meta name="claude:search" content="A revision practice page for a Chapter 1 Introduction to Microbiology quiz. Students work through quick tap-to-answer drills on key terms, culture media, applications of microbiology and sterilization methods, then answer two practice sets of structured questions in the quiz format and mark themselves against an answer scheme. Blue and agar-gold lab styling with a Petri dish illustration, like a self-check worksheet or revision game.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ff,#0c0a2b);--card:light-dark(#ffffff,#17143f);--ink:light-dark(#15123a,#ecebff);--soft:light-dark(#5b5880,#b3b0d9);
+--blue:#1800ad;--blue2:light-dark(#1800ad,#6f63ff);--gold:#f2b705;--agar:light-dark(#fff4cc,#3a3108);--line:light-dark(#dcd9f2,#2e2a66);
+--ok:light-dark(#11803d,#4fd486);--okbg:light-dark(#e3f6ea,#0f3320);--no:light-dark(#c4271b,#ff7a6e);--nobg:light-dark(#fde8e6,#3d1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+.hwrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8px;font-weight:700}
+.sub{margin:0;color:#d9d5ff}
+.dish{width:clamp(96px,20vw,170px);height:auto}
+nav{max-width:1000px;margin:22px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+nav button{flex:none;font:inherit;font-size:14px;border:0;border-radius:10px 10px 0 0;padding:10px 14px;min-height:44px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:600}
+nav button .s{display:block;font-size:13px;opacity:.8;font-weight:400}
+main{max-width:1000px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 18px}
+.meter{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:0 0 18px}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.q{font-size:clamp(19px,2.6vw,23px);line-height:1.35;font-weight:500;margin:0 0 18px;background:var(--agar);border-radius:14px;padding:16px 18px}
+.count{font-size:14px;color:var(--soft);margin:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.opt{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue2)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.fb{margin:16px 0 0;padding:14px 16px;border-radius:12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 20px;min-height:46px;background:var(--blue);color:#fff;cursor:pointer}
+:root[data-theme=dark] .btn,.btn.alt{background:var(--blue2)}
+.btn.ghost{background:transparent;color:var(--blue2);border:2px solid var(--line)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.big{font-size:clamp(44px,9vw,72px);font-weight:700;line-height:1;margin:6px 0}
+.big small{font-size:.4em;color:var(--soft);font-weight:500}
+.bq{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.bq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.tag{display:inline-block;font-size:13px;background:var(--agar);border-radius:8px;padding:2px 8px;margin-left:6px;font-weight:500;white-space:nowrap}
+.marks{float:right;color:var(--soft);font-size:15px;margin-left:10px}
+textarea{width:100%;font:inherit;font-size:16px;min-height:120px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.scheme{display:none;margin-top:14px;background:var(--agar);border-radius:14px;padding:14px 16px}
+.scheme.show{display:block}
+.scheme h3{margin:0 0 4px;font-size:17px}
+.scheme p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.scheme label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;border-top:1px dashed var(--line)}
+.scheme input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.scheme .grp{font-weight:600;font-size:14px;margin:10px 0 0;color:var(--soft)}
+.got{font-weight:600;margin-top:10px}
+.bars{display:grid;gap:12px;margin:16px 0}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar .t{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--gold)}
+.tips{margin:8px 0 0;padding-left:20px}
+.tips li{margin:6px 0}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:560px){.hwrap{grid-template-columns:minmax(0,1fr)}.dish{display:none}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .t{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hwrap">
+  <div>
+   <h1>Quiz 1 practice</h1>
+   <p class="sub">DYB30083 Microbiology · Chapter 1: Introduction to Microbiology. About 15 minutes: four quick drills, then structured answers you mark yourself.</p>
+  </div>
+  <svg class="dish" viewBox="0 0 170 150" aria-hidden="true">
+   <ellipse cx="85" cy="122" rx="74" ry="16" fill="#0f0080"/>
+   <ellipse cx="85" cy="78" rx="78" ry="62" fill="#e8e4ff"/>
+   <ellipse cx="85" cy="78" rx="70" ry="55" fill="#f7d65a"/>
+   <ellipse cx="85" cy="70" rx="66" ry="46" fill="#ffe680"/>
+   <circle cx="60" cy="62" r="9" fill="#fff6d0"/><circle cx="60" cy="62" r="4" fill="#e9b800"/>
+   <circle cx="104" cy="54" r="6" fill="#fff6d0"/><circle cx="118" cy="82" r="11" fill="#fff6d0"/><circle cx="118" cy="82" r="5" fill="#e9b800"/>
+   <circle cx="80" cy="92" r="5" fill="#fff6d0"/><circle cx="48" cy="90" r="4" fill="#fff6d0"/><circle cx="92" cy="72" r="3" fill="#e9b800"/>
+   <path d="M30 50 Q85 12 140 50" stroke="#fff" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <nav id="nav" aria-label="Practice sections"></nav>
+</header>
+<main><div class="card" id="stage" aria-live="polite"></div></main>
+
+<script>
+{
+const DRILLS=[
+{id:'terms',name:'A1 Key terms',title:'A1 · Pick the term',lead:'Read the meaning, then tap the correct term.',items:[
+{q:'Process destroying or removing all forms of microbial life, including vegetative cells, viruses and endospores.',o:['Disinfection','Sterilization','Aseptic','Antiseptic'],a:'Sterilization',w:'Sterilization removes ALL microbial life, including endospores.'},
+{q:'Process that kills or removes harmful microbes or pathogens.',o:['Disinfection','Sterilization','Pure culture','Disinfectant'],a:'Disinfection',w:'Disinfection targets harmful microbes; it does not have to remove all spores.'},
+{q:'Product used to kill microbes on non-living objects and surfaces.',o:['Antiseptic','Disinfectant','Aseptic','Disinfection'],a:'Disinfectant',w:'Disinfectant = non-living objects and surfaces.'},
+{q:'Product that kills or inhibits the growth of microorganisms on living tissue.',o:['Disinfectant','Aseptic','Antiseptic','Sterilization'],a:'Antiseptic',w:'Antiseptic = living tissue, such as skin.'},
+{q:'Free from contamination caused by harmful bacteria, viruses or other microorganisms.',o:['Aseptic','Antiseptic','Pure culture','Sterilization'],a:'Aseptic',w:'Aseptic describes a condition: free from contamination.'},
+{q:'A culture containing only a single species of microorganism.',o:['Pure culture','Culture media','Biotechnology','Aseptic'],a:'Pure culture',w:'Pure culture = one species only.'},
+{q:'Use of living organisms or biological systems to produce or modify products for human use.',o:['Genetic engineering','Biotechnology','Microbiology','Germ theory'],a:'Biotechnology',w:'Biotechnology uses living systems to make products.'},
+{q:'The concept that microorganisms can cause disease.',o:['Spontaneous generation','Germ theory','Biotechnology','Pure culture'],a:'Germ theory',w:'Germ theory: microorganisms cause disease (developed by Louis Pasteur).'}]},
+{id:'media',name:'A2 Culture media',title:'A2 · Sort the culture media facts',lead:'Is it part of the composition, a type of media (physical state), or a use of culture media?',items:[
+{q:'Carbon source',o:['Composition','Type of media','Use of media'],a:'Composition',w:'Composition: water, carbon, nitrogen and phosphate sources, mineral nutrients.'},
+{q:'Nutrient broth',o:['Composition','Type of media','Use of media'],a:'Type of media',w:'Nutrient broth is a liquid medium: it contains no agar.'},
+{q:'Isolate pure cultures',o:['Composition','Type of media','Use of media'],a:'Use of media',w:'Culture media are used to isolate pure cultures.'},
+{q:'Nitrogen source',o:['Composition','Type of media','Use of media'],a:'Composition',w:'Nitrogen source is one of the components of culture media.'},
+{q:'Contains about 0.2–0.5% agar and is used to study motility',o:['Composition','Type of media','Use of media'],a:'Type of media',w:'This is semi-solid media.'},
+{q:'Observe colony morphology',o:['Composition','Type of media','Use of media'],a:'Use of media',w:'Solid media let you observe colony shape, size, colour and margin.'},
+{q:'Water',o:['Composition','Type of media','Use of media'],a:'Composition',w:'Water is a basic component of culture media.'},
+{q:'Nutrient agar',o:['Composition','Type of media','Use of media'],a:'Type of media',w:'Nutrient agar is a solid medium: agar is the solidifying agent.'},
+{q:'Maintain and store microbial cultures',o:['Composition','Type of media','Use of media'],a:'Use of media',w:'Culture media are used to maintain and store cultures.'},
+{q:'Produce biological products such as vaccines and antigens',o:['Composition','Type of media','Use of media'],a:'Use of media',w:'Culture media are used to produce vaccines and antigens.'}]},
+{id:'fields',name:'A3 Applications',title:'A3 · Which field of microbiology?',lead:'Tap the field each real-life example belongs to.',items:[
+{q:'Fermentation to make yoghurt and cheese',a:'Food',w:'Food microbiology: bread, yoghurt, cheese and vinegar by fermentation.'},
+{q:'Identifying the bacteria causing a patient’s infection',a:'Medical',w:'Medical microbiology identifies pathogens such as bacteria, viruses and fungi.'},
+{q:'Large-scale production of enzymes and organic acids',a:'Industrial',w:'Industrial microbiology produces enzymes, organic acids, alcohol and antibiotics.'},
+{q:'Treating sewage before it reaches the river',a:'Environmental',w:'Environmental microbiology: sewage treatment and bioremediation.'},
+{q:'Nitrogen-fixing bacteria supplying nitrogen to plants',a:'Agricultural',w:'Agricultural microbiology supports soil fertility and plant growth.'},
+{q:'Detecting and controlling food spoilage',a:'Food',w:'Food microbiology also controls spoilage and foodborne pathogens.'},
+{q:'Sterilization and infection control in a clinic',a:'Medical',w:'Medical microbiology supports sterilization and infection control in healthcare.'},
+{q:'Using microbes to clean up polluted soil (bioremediation)',a:'Environmental',w:'Bioremediation reduces pollution: environmental microbiology.'},
+{q:'Biopesticides that reduce chemical use on crops',a:'Agricultural',w:'Biofertilizers and biopesticides improve crops and reduce chemicals.'},
+{q:'Large-scale fermentation in biotechnology factories',a:'Industrial',w:'Industrial microbiology uses large-scale fermentation processes.'}].map(x=>({...x,o:['Food','Medical','Industrial','Environmental','Agricultural']}))},
+{id:'methods',name:'A4 Sterilization',title:'A4 · Pick the best method',lead:'Choose the most suitable method to sterilize or disinfect each item.',items:[
+{q:'A flask of nutrient agar before pouring plates',o:['Autoclave','Membrane filtration','UV light','70% alcohol'],a:'Autoclave',w:'Autoclave: steam under pressure, 121°C, 15 psi, 15–20 minutes. Kills spores.'},
+{q:'Clean, dry glassware and metal instruments',o:['Boiling','Hot air oven','HEPA filtration','Iodine'],a:'Hot air oven',w:'Hot air oven (dry heat): 160–170°C for 2–3 hours.'},
+{q:'An inoculating wire loop between transfers',o:['Pasteurization','Flaming (red heat)','UV light','Membrane filtration'],a:'Flaming (red heat)',w:'Flaming heats the loop until red hot.'},
+{q:'A heat-sensitive antibiotic solution',o:['Autoclave','Membrane filtration (0.22 µm)','Hot air oven','Boiling'],a:'Membrane filtration (0.22 µm)',w:'Membrane filtration removes microbes from heat-sensitive liquids. It does not kill them.'},
+{q:'The air inside a biosafety cabinet',o:['HEPA filtration','Gamma rays','Phenolics','Boiling'],a:'HEPA filtration',w:'HEPA filters trap microorganisms and particles from air.'},
+{q:'Packs of disposable plastic Petri dishes from the factory',o:['Hot air oven','Gamma rays','Flaming (red heat)','Boiling'],a:'Gamma rays',w:'Gamma rays penetrate deeply: used for disposable medical supplies.'},
+{q:'An exposed bench surface in an empty room',o:['UV light','Gamma rays','Autoclave','Membrane filtration'],a:'UV light',w:'UV light has low penetration: effective only on exposed surfaces and air.'},
+{q:'Your hands before the practical',o:['Phenolics','70% alcohol','Aldehydes','UV light'],a:'70% alcohol',w:'70–90% alcohol is used for hand sanitizers and skin. It does not kill spores.'}]}];
+
+const BSETS=[
+{id:'ba',name:'B Set A',title:'B · Practice Set A',qs:[
+{id:'a1',q:'Define antiseptic.',lv:'C1',m:2,groups:[{pts:['A product that kills or inhibits the growth of microorganisms','on living tissue, such as skin']}],rule:'Or any related answer.'},
+{id:'a2',q:'Describe TWO (2) types of culture media based on their physical state.',lv:'C2',m:4,groups:[
+ {g:'Liquid media / broth',pts:['Names liquid media / broth','Contains no agar; grows microorganisms in liquid form, e.g. nutrient broth']},
+ {g:'Solid media / agar',pts:['Names solid media / agar','Contains agar as a solidifying agent; shows colony shape, size, colour and margin, e.g. nutrient agar']},
+ {g:'Semi-solid media',pts:['Names semi-solid media','Low agar (about 0.2–0.5%); used to study bacterial motility']}],rule:'Any 2 types: name (1m) + description (1m) each.'},
+{id:'a3',q:'Explain the applications of microbiology in the food field.',lv:'C3',m:6,groups:[{pts:['Fermentation to produce bread','yoghurt','cheese','vinegar','Improves food flavour and texture','Extends shelf life','Detects and controls food spoilage','Controls foodborne pathogens']}],rule:'Any 6 correct points OR any related answer.'},
+{id:'a4',q:'A college laboratory is preparing a flask of nutrient agar, a heat-sensitive serum and packs of plastic Petri dishes for a practical class. Identify THREE (3) physical sterilization methods that can be used.',lv:'C3',m:3,groups:[{pts:['Heat, e.g. autoclave for the nutrient agar','Filtration, e.g. membrane filter for the serum','Radiation, e.g. gamma rays for the plastic Petri dishes']}],rule:'1 mark for each method.'}]},
+{id:'bb',name:'B Set B',title:'B · Practice Set B',qs:[
+{id:'b1',q:'Define pure culture.',lv:'C1',m:2,groups:[{pts:['A culture containing','only a single species of microorganism']}],rule:'Or any related answer.'},
+{id:'b2',q:'Describe TWO (2) moist heat methods used for microbial control.',lv:'C2',m:4,groups:[
+ {g:'Autoclaving',pts:['Names autoclaving','Steam under pressure, 121°C, 15 psi, 15–20 minutes; kills spores']},
+ {g:'Boiling',pts:['Names boiling','100°C for 10–15 minutes; kills many microbes but may not kill spores']},
+ {g:'Pasteurization',pts:['Names pasteurization','Mild heat that reduces the microbial load in food; does not kill all microorganisms']}],rule:'Any 2 methods: name (1m) + description (1m) each.'},
+{id:'b3',q:'Explain the applications of microbiology in the environmental and agricultural fields.',lv:'C3',m:6,groups:[
+ {g:'Environmental',pts:['Microorganisms decompose organic waste','and recycle nutrients','Used in sewage treatment','Used in bioremediation to reduce pollution']},
+ {g:'Agricultural',pts:['Nitrogen-fixing bacteria supply nitrogen to plants','Decomposers return nutrients from dead material to the soil','Biofertilizers and biopesticides improve crop production','and reduce chemical use']}],rule:'Any 6 correct points OR any related answer.'},
+{id:'b4',q:'A pharmaceutical company must sterilize glass bottles, an antibiotic solution and sealed disposable medical supplies. Identify THREE (3) physical sterilization methods that can be used.',lv:'C3',m:3,groups:[{pts:['Heat, e.g. hot air oven for the glass bottles','Filtration, e.g. membrane filter for the antibiotic solution','Radiation, e.g. gamma rays for the disposable medical supplies']}],rule:'1 mark for each method.'}]}];
+const BQ=BSETS.flatMap(s=>s.qs);
+
+const STEPS=[...DRILLS.map(d=>({id:d.id,name:d.name})),...BSETS.map(s=>({id:s.id,name:s.name})),{id:'results',name:'Results'}];
+const fresh=()=>({step:'terms',a:{},b:{}});
+let S=fresh();
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dState=id=>S.a[id]||(S.a[id]={i:0,picks:[]});
+const dScore=id=>{const d=DRILLS.find(x=>x.id===id),st=S.a[id];return st?st.picks.filter((p,i)=>p===d.items[i].a).length:0};
+const bState=id=>S.b[id]||(S.b[id]={text:'',open:false,ticks:[]});
+const bScore=q=>{const st=S.b[q.id];return st?Math.min(q.m,st.ticks.length):0};
+const bTotal=set=>set.qs.reduce((s,q)=>s+bScore(q),0);
+const aMax=DRILLS.reduce((s,d)=>s+d.items.length,0);
+
+function nav(){
+ $('#nav').innerHTML=STEPS.map(s=>{
+  let sub='';const d=DRILLS.find(x=>x.id===s.id);
+  if(d){const st=S.a[s.id];sub=st&&st.picks.length?`${dScore(s.id)}/${d.items.length}`:`${d.items.length} items`}
+  else {const bs=BSETS.find(x=>x.id===s.id);sub=bs?`${bTotal(bs)}/15`:'Your score'}
+  return `<button data-go="${s.id}" class="${S.step===s.id?'on':''}">${s.name}<span class="s">${sub}</span></button>`}).join('');
+}
+function go(id){S.step=id;render();window.scrollTo({top:0})}
+
+function drill(d){
+ const st=dState(d.id),n=d.items.length;
+ if(st.i>=n){
+  const sc=dScore(d.id),next=STEPS[STEPS.findIndex(s=>s.id===d.id)+1];
+  const miss=d.items.filter((it,i)=>st.picks[i]!==it.a);
+  return `<h2>${d.title}</h2><p class="lead">Drill complete.</p><div class="big">${sc}<small> / ${n}</small></div>
+  ${miss.length?`<p><b>Review these:</b></p><ul class="tips">${miss.map(it=>`<li>${esc(it.q)} → <b>${esc(it.a)}</b></li>`).join('')}</ul>`:'<p>All correct. Well done!</p>'}
+  <div class="row"><button class="btn" data-go="${next.id}">Next: ${next.name}</button><button class="btn ghost" data-redo="${d.id}">Try again</button></div>`}
+ const it=d.items[st.i],picked=st.picks[st.i];
+ if(!it._o)it._o=(d.id==='terms'||d.id==='methods')?shuffle(it.o):it.o;
+ const opts=it._o.map(o=>{let c='';if(picked!==undefined){if(o===it.a)c='ok';else if(o===picked)c='no'}
+  return `<button class="opt ${c}" data-pick="${esc(o)}" ${picked!==undefined?'disabled':''}>${esc(o)}</button>`}).join('');
+ const right=picked===it.a;
+ return `<h2>${d.title}</h2><p class="lead">${d.lead}</p><div class="meter"><i style="width:${st.i/n*100}%"></i></div>
+ <p class="count">Item ${st.i+1} of ${n}</p><p class="q">${esc(it.q)}</p><div class="opts">${opts}</div>
+ <div class="fb ${picked!==undefined?'show '+(right?'ok':'no'):''}"><b>${right?'Correct!':'Not quite. Answer: '+esc(it.a)}</b>${esc(it.w)}</div>
+ ${picked!==undefined?`<div class="row"><button class="btn" data-next="${d.id}" id="nextbtn">${st.i+1<n?'Next item':'See score'}</button></div>`:''}`;
+}
+
+function partB(set){
+ const next=STEPS[STEPS.findIndex(s=>s.id===set.id)+1];
+ return `<h2>${set.title}</h2><p class="lead">Same format as Quiz 1: 4 questions, 15 marks. Write one point per line, because each correct point earns 1 mark. Then open the answer scheme and tick the points you wrote.</p>
+ ${set.qs.map((q,qi)=>{const st=bState(q.id);let k=0;
+  const sch=q.groups.map(g=>`${g.g?`<p class="grp">${esc(g.g)}</p>`:''}${g.pts.map(p=>{const idx=k++;return `<label><input type="checkbox" data-tick="${q.id}" value="${idx}" ${st.ticks.includes(idx)?'checked':''}><span>${esc(p)} (1m)</span></label>`}).join('')}`).join('');
+  return `<div class="bq"><p class="q" style="background:none;padding:0"><span class="marks">(${q.m} marks)</span>${qi+1}. ${esc(q.q)}<span class="tag">CLO1, ${q.lv}</span></p>
+  <textarea id="ans-${q.id}" data-ans="${q.id}" placeholder="Type your answer here…">${esc(st.text)}</textarea>
+  <div class="row"><button class="btn ghost" data-open="${q.id}">${st.open?'Hide answer scheme':'Show answer scheme'}</button></div>
+  <div class="scheme ${st.open?'show':''}"><h3>Answer scheme</h3><p>${esc(q.rule)} Maximum ${q.m} marks.</p>${sch}<p class="got" id="got-${q.id}">You scored ${bScore(q)} / ${q.m}</p></div></div>`}).join('')}
+ <p class="got" id="tot-${set.id}">Total: ${bTotal(set)} / 15</p>
+ <div class="row"><button class="btn" data-go="${next.id}">${next.id==='results'?'See my results':'Next: '+next.name}</button></div>`;
+}
+
+function results(){
+ const a=DRILLS.reduce((s,d)=>s+dScore(d.id),0);
+ const rows=[...DRILLS.map(d=>({n:d.name,v:dScore(d.id),m:d.items.length})),...BSETS.map(s=>({n:s.name,v:bTotal(s),m:15}))];
+ const tips=[];
+ DRILLS.forEach(d=>{if(dScore(d.id)<d.items.length*0.75)tips.push(`Revise ${d.name.slice(3).toLowerCase()} in the Chapter 1 notes, then try ${d.name.slice(0,2)} again.`)});
+ BSETS.forEach(s=>s.qs.forEach((q,i)=>{const st=S.b[q.id];if(st&&st.open&&bScore(q)<q.m)tips.push(`${s.name}, question ${i+1}: compare your answer with the scheme and add the missing points.`)}));
+ const bUndone=BSETS.filter(s=>!s.qs.every(q=>S.b[q.id]&&S.b[q.id].open));
+ const undone=DRILLS.filter(d=>!(S.a[d.id]&&S.a[d.id].i>=d.items.length));
+ return `<h2>Your results</h2><p class="lead">Take a screenshot of this page if your lecturer asks for it.</p>
+ <div class="bars">${rows.map(r=>`<div class="bar"><span>${r.n}</span><span class="t"><i style="width:${r.m?r.v/r.m*100:0}%"></i></span><b>${r.v} / ${r.m}</b></div>`).join('')}</div>
+ <p><b>Part A: ${a} / ${aMax}</b> · ${BSETS.map(s=>`<b>${s.name}: ${bTotal(s)} / 15</b>`).join(' · ')}</p>
+ ${undone.length+bUndone.length?`<p>Not finished yet: ${[...undone,...bUndone].map(d=>d.name).join(', ')}.</p>`:''}
+ ${tips.length?`<p><b>What to do next</b></p><ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>Excellent work. You are ready for Quiz 1!</p>'}
+ <div class="row"><button class="btn ghost" id="restart">Start again</button></div>
+ <p class="note">Practice questions are based on the Chapter 1 notes. They follow the Quiz 1 format but are not the actual quiz questions.</p>`;
+}
+
+function render(){
+ nav();
+ const d=DRILLS.find(x=>x.id===S.step);
+ const bs=BSETS.find(x=>x.id===S.step);
+ $('#stage').innerHTML=d?drill(d):bs?partB(bs):results();
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go){go(t.dataset.go);return}
+ if(t.dataset.pick!==undefined){const d=DRILLS.find(x=>x.id===S.step),st=dState(d.id);if(st.picks[st.i]===undefined){st.picks[st.i]=t.dataset.pick;render();const n=$('#nextbtn');if(n)n.focus({preventScroll:true})}return}
+ if(t.dataset.next){dState(t.dataset.next).i++;render();return}
+ if(t.dataset.redo){const d=DRILLS.find(x=>x.id===t.dataset.redo);d.items.forEach(i=>delete i._o);S.a[d.id]={i:0,picks:[]};render();return}
+ if(t.dataset.open){const st=bState(t.dataset.open);st.open=!st.open;render();return}
+ if(t.id==='restart'){DRILLS.forEach(d=>d.items.forEach(i=>delete i._o));S=fresh();render();window.scrollTo({top:0})}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.ans)bState(t.dataset.ans).text=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tick){const q=BQ.find(x=>x.id===t.dataset.tick),st=bState(q.id),v=+t.value;
+ st.ticks=t.checked?[...new Set([...st.ticks,v])]:st.ticks.filter(x=>x!==v);
+ $('#got-'+q.id).textContent=`You scored ${bScore(q)} / ${q.m}`;
+ const bs=BSETS.find(s=>s.qs.includes(q));$('#tot-'+bs.id).textContent=`Total: ${bTotal(bs)} / 15`;nav()}});
+
+function start(data){if(data&&data.step&&STEPS.some(s=>s.id===data.step))S=data;render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
